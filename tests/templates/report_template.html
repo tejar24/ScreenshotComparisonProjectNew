@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Screenshot Comparison Report</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f6f9; padding: 20px; }
+        .container { background: #fff; padding: 25px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #2c3e50; }
+        h2 { border-left: 5px solid #3498db; padding-left: 10px; color: #34495e; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        table, th, td { border: 1px solid #ccc; }
+        th { background: #3498db; color: white; padding: 10px; }
+        td { padding: 8px; }
+        .diff-img { text-align: center; margin-top: 20px; }
+    </style>
+</head>
+<body>
+<div class="container">
+
+<h1>Screenshot Comparison Report</h1>
+
+<p><strong>Generated:</strong> {{generated}}</p>
+
+<h2>Summary</h2>
+<table>
+    <tr><th>SSIM Score</th><td>{{ssim}}</td></tr>
+    <tr><th>Visual Match %</th><td>{{match_percent}}</td></tr>
+    <tr><th>Visual Mismatch Regions</th><td>{{visual_mismatch}}</td></tr>
+    <tr><th>OCR/Text Mismatches</th><td>{{ocr_mismatch}}</td></tr>
+    <tr><th>Diff Image</th><td>{{diff_image}}</td></tr>
+</table>
+
+<h2>Visual Differences</h2>
+<ul>
+{{visual_diffs}}
+</ul>
+
+<h2>OCR/Text Differences</h2>
+<ul>
+{{text_diffs}}
+</ul>
+
+<h2>Highlighted Diff Image</h2>
+<div class="diff-img">
+    <img src="{{diff_image}}" style="max-width:100%; border: 2px solid #ccc;">
+</div>
+
+</div>
+</body>
+</html>
